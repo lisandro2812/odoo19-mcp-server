@@ -1,0 +1,27 @@
+# Blueprint de Render para odoo19-mcp-server (fork congelado en 6ab0d7a)
+# Ponelo en la raíz de tu fork y creá el servicio desde Render → New → Blueprint.
+
+services:
+  - type: web
+    name: odoo-mcp-apai
+    runtime: docker
+    plan: starter            # no usar "free": se duerme a los 15 min y Duet lo encontraría apagado
+    region: virginia         # opciones: oregon, ohio, virginia, frankfurt, singapore
+    dockerCommand: python odoo_mcp_server.py --transport http --host 0.0.0.0 --port 8000
+    healthCheckPath: /health
+    autoDeploy: false        # fork congelado: nada se redespliega solo
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: READONLY_MODE
+        value: "true"
+      - key: MCP_AUTH_TOKEN
+        generateValue: true  # Render genera el token; lo copiás del panel al conector de Claude
+      - key: ODOO_URL
+        sync: false          # Render te lo pide al crear (ej. https://xxx-staging-123.dev.odoo.com)
+      - key: ODOO_DATABASE
+        sync: false
+      - key: ODOO_API_KEY
+        sync: false
+      - key: FASTMCP_HTTP_ALLOWED_HOSTS
+        sync: false          # ej. ["odoo-mcp-apai.onrender.com"] (con corchetes y comillas)
