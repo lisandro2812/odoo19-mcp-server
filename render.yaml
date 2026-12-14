@@ -3,26 +3,26 @@
 # El servidor no guarda ninguna key de Odoo.
 
 services:
-  - type: web
-    name: odoo-mcp-apai
-    runtime: docker
-    plan: starter            # no usar "free": se duerme a los 15 min y Duet lo encontraría apagado
-    region: virginia
-    dockerCommand: python odoo_mcp_server.py --transport http --host 0.0.0.0 --port 8000
-    healthCheckPath: /health
-    autoDeploy: false        # fork congelado: nada se redespliega solo
-    envVars:
-      - key: PORT
-        value: "8000"
-      - key: READONLY_MODE
-        value: "true"
-      - key: MCP_MULTIUSER
-        value: "true"
-      - key: ODOO_URL
-        sync: false          # URL de producción
-      - key: ODOO_DATABASE
-        sync: false          # base de producción
-      - key: FASTMCP_HTTP_ALLOWED_HOSTS
-        sync: false          # ej. ["odoo-mcp-apai.onrender.com"]
-      # Sin ODOO_API_KEY ni MCP_AUTH_TOKEN a propósito: así no existe
-      # una identidad "de servicio" que entre sin la key de una persona.
+    - type: web
+      name: odoo-mcp-apai
+      runtime: docker
+      plan: starter # no usar "free": se duerme a los 15 min y Duet lo encontraría apagado
+      region: virginia
+      dockerCommand: python odoo_mcp_server.py --transport http --host 0.0.0.0 --port 8000
+      healthCheckPath: /health
+      autoDeploy: false # fork congelado: nada se redespliega solo
+      envVars:
+          - key: PORT
+            value: "8000"
+          - key: READONLY_MODE
+            value: "false"
+          - key: MCP_MULTIUSER
+            value: "true"
+          - key: ODOO_URL
+            sync: false # URL de producción
+          - key: ODOO_DATABASE
+            sync: false # base de producción
+          - key: FASTMCP_HTTP_ALLOWED_HOSTS
+            sync: false # ej. ["odoo-mcp-apai.onrender.com"]
+          # Sin ODOO_API_KEY ni MCP_AUTH_TOKEN a propósito: así no existe
+          # una identidad "de servicio" que entre sin la key de una persona.
